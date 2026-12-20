@@ -5,7 +5,7 @@ require_once "../includes/auth.php";
 
 header("Content-Type: application/json; charset=UTF-8");
 
-// Only allow POST requests
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     out([
         "success" => false,
@@ -24,7 +24,7 @@ $new_password = $data["new_password"] ?? "";
 
 $user_id = $_SESSION["user_id"];
 
-// Validate name and email
+
 if ($name === "" || $email === "") {
     out([
         "success" => false,
@@ -39,7 +39,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     ], 400);
 }
 
-// Check whether another user already has this email
+
 $check = $conn->prepare(
     "SELECT id FROM users WHERE email = ? AND id != ?"
 );
@@ -56,7 +56,7 @@ if ($check->get_result()->num_rows > 0) {
 
 $check->close();
 
-// Get current password from database
+
 $stmt = $conn->prepare(
     "SELECT password FROM users WHERE id = ?"
 );
@@ -75,7 +75,7 @@ if (!$user) {
     ], 404);
 }
 
-// Update password only if a new password was entered
+
 if ($new_password !== "") {
 
     if (strlen($new_password) < 8) {
