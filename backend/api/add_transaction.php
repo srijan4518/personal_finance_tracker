@@ -13,7 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     ], 405);
 }
 
-// Read JSON data
 $data = json_decode(file_get_contents("php://input"), true);
 
 $title = trim($data["title"] ?? "");
@@ -21,7 +20,6 @@ $amount = $data["amount"] ?? "";
 $type = strtolower(trim($data["type"] ?? ""));
 $category = trim($data["category"] ?? "");
 
-// Validate input
 if ($title === "" || $amount === "" || $type === "" || $category === "") {
     out([
         "success" => false,
@@ -43,7 +41,7 @@ if (!in_array($type, ["income", "expense"], true)) {
     ], 400);
 }
 
-// Save transaction for the logged-in user
+
 $userId = $_SESSION["user_id"];
 
 $stmt = $conn->prepare(
