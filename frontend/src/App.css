@@ -9,10 +9,10 @@ body {
   background: #f5f6fa;
   color: #1e293b;
 }
-/* ... */
+
 .app-container {
   display: flex;
-  min-height: 100vh;
+  min-height: 99vh;
 }
 
 
