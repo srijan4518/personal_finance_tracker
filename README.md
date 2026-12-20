@@ -1,2 +1,2 @@
-# Personal_finance_tracker
+# Personal_Finance_Tracker
 
