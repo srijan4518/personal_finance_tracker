@@ -1,13 +1,10 @@
 
-/* Expenses Management Page */
-
 .expenses-page {
   padding: 25px;
   width: 100%;
   color: #1e293b;
 }
 
-/* Heading */
 
 .expenses-heading {
   display: flex;
@@ -35,7 +32,6 @@
   border-radius: 12px;
 }
 
-/* Summary Card */
 
 .expenses-summary-card {
   display: flex;
@@ -70,7 +66,6 @@
   font-weight: 700;
 }
 
-/* Expense List */
 
 .expenses-list-card {
   background: #fff;
@@ -118,7 +113,7 @@
   background: #b91c1c;
 }
 
-/* Table */
+
 
 .expenses-table-wrapper {
   width: 100%;
@@ -154,7 +149,6 @@
   font-weight: 700;
 }
 
-/* Empty State */
 
 .expenses-empty {
   text-align: center;
@@ -176,7 +170,6 @@
   font-size: 14px;
 }
 
-/* Responsive */
 
 @media (max-width: 600px) {
   .expenses-page {
