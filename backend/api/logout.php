@@ -3,10 +3,9 @@
 
 require_once "../includes/auth.php";
 
-// Clear all session data
 $_SESSION = [];
 
-// Remove the session cookie
+
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
 
@@ -21,10 +20,10 @@ if (ini_get("session.use_cookies")) {
     );
 }
 
-// Destroy the session
+
 session_destroy();
 
-// Send response
+
 out([
     "success" => true,
     "message" => "Logged out successfully."
