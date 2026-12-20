@@ -4,7 +4,7 @@
 
 require_once __DIR__ . "/../includes/auth.php";
 
-// Only allow POST requests
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     out([
         "success" => false,
@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     ], 405);
 }
 
-// Read JSON from React
+
 $data = json_decode(file_get_contents("php://input"), true);
 
 if (!is_array($data)) {
@@ -22,11 +22,11 @@ if (!is_array($data)) {
     ], 400);
 }
 
-// Get login details
+
 $email = strtolower(trim($data["email"] ?? ""));
 $password = $data["password"] ?? "";
 
-// Validate fields
+
 if ($email === "" || $password === "") {
     out([
         "success" => false,
@@ -34,7 +34,7 @@ if ($email === "" || $password === "") {
     ], 422);
 }
 
-// Find user
+
 $stmt = $conn->prepare(
     "SELECT id, name, email, password FROM users WHERE email = ? LIMIT 1"
 );
@@ -54,7 +54,7 @@ $user = $result->fetch_assoc();
 
 $stmt->close();
 
-// Verify user and password
+
 if (!$user || !password_verify($password, $user["password"])) {
     out([
         "success" => false,
@@ -62,14 +62,14 @@ if (!$user || !password_verify($password, $user["password"])) {
     ], 401);
 }
 
-// Create a secure session
+
 session_regenerate_id(true);
 
 $_SESSION["user_id"] = (int) $user["id"];
 $_SESSION["user_name"] = $user["name"];
 $_SESSION["user_email"] = $user["email"];
 
-// Return success
+
 out([
     "success" => true,
     "message" => "Login successful.",
