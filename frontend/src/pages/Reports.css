@@ -1,5 +1,5 @@
 
-/* Reports Page */
+
 
 .reports-page {
   padding: 25px;
@@ -7,7 +7,7 @@
   color: #1e293b;
 }
 
-/* Heading */
+
 
 .reports-heading {
   display: flex;
@@ -35,7 +35,7 @@
   border-radius: 12px;
 }
 
-/* Summary Cards */
+
 
 .report-summary-cards {
   display: grid;
@@ -80,7 +80,7 @@
   color: #4f46e5;
 }
 
-/* Chart Cards */
+
 
 .reports-chart-card {
   background: #fff;
@@ -113,7 +113,7 @@
   padding: 50px 10px;
 }
 
-/* Financial Overview */
+
 
 .reports-overview {
   background: #fff;
@@ -148,7 +148,7 @@
   padding: 25px;
 }
 
-/* Responsive Design */
+
 
 @media (max-width: 900px) {
   .report-summary-cards {
@@ -176,7 +176,7 @@
   }
 }
 
-/* Reports Date Filter */
+
 
 .reports-filter-card {
   background: #fff;
