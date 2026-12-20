@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     ], 405);
 }
 
-// Get JSON data
+
 $data = json_decode(file_get_contents("php://input"), true);
 
 $amount = $data["amount"] ?? "";
@@ -31,7 +31,7 @@ $month = (int)date("n");
 $year = (int)date("Y");
 $category = "Overall";
 
-// Check whether this month's budget already exists
+
 $checkStmt = $conn->prepare(
     "SELECT id FROM budgets
      WHERE user_id = ?
@@ -69,7 +69,7 @@ $checkStmt->close();
 
 if ($exists) {
 
-    // Update existing budget
+   
     $updateStmt = $conn->prepare(
         "UPDATE budgets
          SET amount = ?
@@ -95,7 +95,7 @@ if ($exists) {
 
 } else {
 
-    // Insert new budget
+
     $insertStmt = $conn->prepare(
         "INSERT INTO budgets
          (user_id, category, amount, month, year)
