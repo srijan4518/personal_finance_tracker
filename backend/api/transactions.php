@@ -4,10 +4,10 @@
 
 require_once __DIR__ . "/../includes/auth.php";
 
-// Check login
+
 auth();
 
-// Only allow GET requests
+
 if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     out([
         "success" => false,
@@ -15,10 +15,10 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     ], 405);
 }
 
-// Logged-in user's ID
+
 $userId = (int) $_SESSION["user_id"];
 
-// Fetch this user's transactions
+
 $sql = "
     SELECT
         id,
