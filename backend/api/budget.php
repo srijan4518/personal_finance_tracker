@@ -17,7 +17,7 @@ $userId = $_SESSION["user_id"];
 $currentMonth = (int) date("n");
 $currentYear = (int) date("Y");
 
-// Get current month's budget
+
 $budgetStmt = $conn->prepare(
     "SELECT amount
      FROM budgets
@@ -52,7 +52,7 @@ if ($row = $budgetResult->fetch_assoc()) {
     $budget = (float) $row["amount"];
 }
 
-// Calculate current month's expenses
+
 $spentStmt = $conn->prepare(
     "SELECT COALESCE(SUM(amount), 0) AS total_spent
      FROM transactions
@@ -83,7 +83,7 @@ $spentRow = $spentResult->fetch_assoc();
 
 $spent = (float) $spentRow["total_spent"];
 
-// Send response
+
 out([
     "success" => true,
     "budget" => $budget,
