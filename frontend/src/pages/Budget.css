@@ -1,12 +1,11 @@
 
-/* Budget Page */
+
 
 .budget-page {
   padding: 25px;
   width: 100%;
 }
 
-/* Heading */
 
 .budget-heading {
   display: flex;
@@ -35,7 +34,7 @@
   border-radius: 12px;
 }
 
-/* Budget Cards */
+
 
 .budget-cards {
   display: grid;
@@ -74,7 +73,6 @@
   color: #dc2626;
 }
 
-/* Main Content */
 
 .budget-content {
   display: grid;
@@ -104,7 +102,6 @@
   margin-bottom: 22px;
 }
 
-/* Budget Form */
 
 .budget-form-card form {
   display: flex;
@@ -150,7 +147,6 @@
   background: #4338ca;
 }
 
-/* Budget Progress */
 
 .budget-progress-card h2 {
   margin-bottom: 25px;
@@ -194,7 +190,7 @@
   background: #ef4444;
 }
 
-/* Budget Messages */
+
 
 .budget-warning {
   display: flex;
@@ -213,7 +209,7 @@
   margin-top: 15px;
 }
 
-/* Responsive Design */
+
 
 @media (max-width: 900px) {
   .budget-cards {
@@ -247,7 +243,7 @@
     padding: 20px;
   }
 }
-/* Budget Alert Styles */
+
 .budget-alert {
   display: flex;
   align-items: flex-start;
@@ -268,14 +264,14 @@
   line-height: 1.5;
 }
 
-/* 80% Budget Warning */
+
 .warning-alert {
   background: #fff7ed;
   color: #9a3412;
   border: 1px solid #fed7aa;
 }
 
-/* Budget Exceeded Warning */
+
 .exceeded-alert {
   background: #fef2f2;
   color: #991b1b;
