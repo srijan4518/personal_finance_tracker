@@ -27,7 +27,7 @@ import "./App.css";
 const API_URL =
   "http://localhost/Personal-Finance-Tracker-React/backend/api";
 
-// Protect all application pages
+
 function ProtectedLayout() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -54,12 +54,12 @@ function ProtectedLayout() {
     checkLogin();
   }, []);
 
-  // Wait until PHP checks the session
+  
   if (checkingAuth) {
     return <div className="auth-loading">Checking login...</div>;
   }
 
-  // Redirect users who are not logged in
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
